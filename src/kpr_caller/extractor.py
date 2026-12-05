@@ -31,6 +31,8 @@ Rules:
 - Use null when the customer did not say something. Never guess.
 - Convert Indonesian amounts to rupiah numbers: "500 juta" = 500000000, "1,2 M" = 1200000000, "4 jutaan" = 4000000.
 - If a range is given ("300 sampai 400 juta"), use the midpoint.
+- interest_level: "interested" only for a clear yes ("boleh", "mau", "iya tertarik").
+  Hedged answers ("mungkin", "lihat dulu", "kalau memang bisa", "nanti saya pikir") = "maybe".
 - opt_out is true if the customer asks not to be contacted again in any wording.
 - summary_id: two short sentences in Bahasa Indonesia.
 """

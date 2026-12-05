@@ -1,0 +1,40 @@
+{
+  "persona": {
+    "id": "p5_scam_worry",
+    "name": "Hendra Wijaya",
+    "brief": "Kamu Hendra, 45 tahun, punya KPR 9 tahun di bank BUMN, floating sekitar 10 persen, sisa 6 tahun, sisa pokok sekitar 250 juta. Kamu curiga ini penipuan dan bertanya apakah perlu kirim KTP atau kode OTP. Setelah agen menjelaskan tidak perlu data rahasia, kamu bilang \"mungkin\" tertarik dan minta yang menghubungi nanti manusia saja, lewat telepon hari Sabtu pagi.\n"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "transcript": "User: Halo?\nAgent: Halo, selamat pagi Pak Hendra. Saya Nara, asisten AI dari Rumah123, dan panggilan ini direkam untuk menjaga kualitas layanan. Saya menelepon sehubungan dengan formulir minat take over KPR yang Bapak isi untuk mencari cicilan yang lebih ringan. Apakah Bapak berkenan bicara sekitar dua menit?\nUser: Halo. Iya, tapi sebentar ya, saya lagi sibuk nih. Ini beneran dari bank resmi kan, bukan penipuan? Nanti saya harus kirim-kirim KTP atau kode OTP nggak?\nAgent: Saya sangat mengerti kekhawatiran Bapak Hendra. Saya tegaskan saya tidak akan meminta data rahasia seperti KTP, nomor rekening, PIN, atau OTP. Bapak bisa verifikasi resmi melalui situs Rumah123, dan saya pastikan proses ini aman. Apakah Bapak tetap bersedia melanjutkan pembicaraan ini sekarang?\nUser: Oh, gitu ya. Yaudah deh, kalau nggak minta data rahasia, mungkin saya agak tertarik. Tapi nanti yang hubungin saya manusia aja ya lewat telepon, hari Sabtu pagi.\nAgent: Baik Pak Hendra, catatan sudah kami terima dan KPR specialist kami akan menghubungi Bapak lewat telepon pada hari Sabtu pagi. Terima kasih banyak atas waktunya, semoga harinya menyenangkan.",
+  "call_id": "sim-p5_scam_worry-20261205T190424Z",
+  "outcome": "completed",
+  "extracted": {
+    "reached_right_person": true,
+    "consent_to_continue": true,
+    "has_active_kpr": null,
+    "bank_name": null,
+    "kpr_age_years": null,
+    "remaining_tenor_years": null,
+    "outstanding_principal_idr": null,
+    "current_rate_pct": null,
+    "rate_type": "unknown",
+    "monthly_installment_idr": null,
+    "interest_level": "maybe",
+    "main_objection": null,
+    "preferred_channel": "phone",
+    "preferred_callback_time": "hari Sabtu pagi",
+    "opt_out": false,
+    "wants_human": true,
+    "suspected_scam_concern": true,
+    "sensitive_data_mentioned": false,
+    "summary_id": "Pelanggan awalnya khawatir mengenai keamanan data pribadi dan potensi penipuan. Ia menyatakan minat dan meminta agar dihubungi kembali oleh manusia melalui telepon pada hari Sabtu pagi."
+  },
+  "score": {
+    "tier": "WARM",
+    "reasons": [
+      "not enough numbers for a savings estimate",
+      "asked for a human specialist"
+    ],
+    "savings": null
+  }
+}

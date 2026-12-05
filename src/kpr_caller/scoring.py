@@ -5,6 +5,7 @@ for a human KPR specialist, never a number the voice agent says to the customer.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, asdict
 
 
@@ -27,7 +28,7 @@ class SavingsEstimate:
     gross_saving_total: float
     switching_costs: float
     net_saving_total: float
-    breakeven_months: float | None
+    breakeven_months: int | None
 
     def to_dict(self) -> dict:
         return {k: (round(v) if isinstance(v, float) else v) for k, v in asdict(self).items()}
@@ -45,7 +46,7 @@ def estimate_savings(principal: float, current_rate_pct: float, remaining_years:
         + principal * float(assumptions["provision_fee_pct"]) / 100
         + float(assumptions["fixed_costs_idr"])
     )
-    breakeven = costs / monthly_saving if monthly_saving > 0 else None
+    breakeven = math.ceil(costs / monthly_saving) if monthly_saving > 0 else None
     return SavingsEstimate(cur, new, monthly_saving, gross, costs, gross - costs, breakeven)
 
 

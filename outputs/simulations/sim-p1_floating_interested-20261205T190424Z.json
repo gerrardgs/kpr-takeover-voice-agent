@@ -1,0 +1,48 @@
+{
+  "persona": {
+    "id": "p1_floating_interested",
+    "name": "Budi Santoso",
+    "brief": "Kamu Budi, 38 tahun, karyawan swasta di Bekasi. KPR di bank swasta sudah berjalan 6 tahun, sisa tenor 14 tahun, sisa pokok sekitar 420 juta. Masa bunga fixed sudah habis, sekarang floating sekitar 11,5 persen. Cicilan sekitar 5,2 juta per bulan dan terasa berat. Kamu tertarik dibantu simulasi, lebih suka dihubungi lewat WhatsApp sore hari setelah jam 4.\n"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "transcript": "User: Halo?\nAgent: Halo, apakah saya terhubung dengan Bapak Budi Santoso? Saya Nara, asisten AI dari Rumah123. Panggilan ini direkam untuk menjaga kualitas layanan. Kami menelepon mengenai formulir minat program take over KPR yang Bapak isi di situs kami, untuk membantu mencari cicilan yang lebih ringan. Apakah Bapak berkenan bicara sekitar dua menit?\nUser: Halo, iya benar dengan Budi. Boleh, silakan, tapi jangan lama-lama ya karena saya lagi di kantor nih.\nAgent: Baik Bapak Budi, terima kasih waktunya. Apakah saat ini Bapak masih memiliki KPR yang sedang berjalan?\nUser: Iya, masih jalan kok. Ini KPR di bank swasta, sudah jalan sekitar 6 tahunan.\nAgent: Baik. Boleh tahu saat ini sisa tenor KPR Bapak masih berapa tahun lagi?\nUser: Sisa tenornya masih sekitar 14 tahun lagi, Mbak.\nAgent: Baik. Kalau untuk perkiraan sisa pokok utangnya, berapa ya, Pak? Atau kisaran angkanya saja boleh.\nUser: Sisa pokoknya sih masih sekitar 420 jutaan, Mbak.\nAgent: Baik, terima kasih informasinya. Apakah saat ini suku bunga KPR Bapak masih di masa fixed atau sudah masuk floating, dan berapa kira-kira bunganya sekarang?\nUser: Masa fixed-nya sudah habis, Mbak. Sekarang pakai bunga floating sekitar 11,5 persen, makanya cicilannya jadi terasa berat di 5,2 juta sebulan.\nAgent: Terima kasih informasinya, Pak. Sebelum kita lanjut, perlu diketahui bahwa take over KPR artinya memindahkan sisa KPR ke bank lain yang mungkin memberi bunga lebih rendah, tetapi ada biaya seperti penalti pelunasan, provisi, appraisal, dan notaris, sehingga perlu dihitung dulu apakah benar-benar menguntungkan. Apakah Bapak tertarik untuk dibantu hitung simulasinya oleh KPR specialist kami?\nUser: Boleh, silakan dibantu simulasinya. Tapi nanti tolong dikirim datanya lewat WhatsApp saja ya, sore hari setelah jam 4 saya baru bisa lihat.\nAgent: Baik Bapak Budi, kami akan atur agar KPR specialist kami menghubungi lewat WhatsApp nanti sore setelah jam 4 untuk mengirimkan simulasinya. Terima kasih banyak atas waktu dan informasinya, selamat beraktivitas kembali.",
+  "call_id": "sim-p1_floating_interested-20261205T190424Z",
+  "outcome": "completed",
+  "extracted": {
+    "reached_right_person": true,
+    "consent_to_continue": true,
+    "has_active_kpr": true,
+    "bank_name": null,
+    "kpr_age_years": 6.0,
+    "remaining_tenor_years": 14.0,
+    "outstanding_principal_idr": 420000000.0,
+    "current_rate_pct": 11.5,
+    "rate_type": "floating",
+    "monthly_installment_idr": 5200000.0,
+    "interest_level": "interested",
+    "main_objection": null,
+    "preferred_channel": "whatsapp",
+    "preferred_callback_time": "sore hari setelah jam 4",
+    "opt_out": false,
+    "wants_human": false,
+    "suspected_scam_concern": false,
+    "sensitive_data_mentioned": false,
+    "summary_id": "Pelanggan tertarik untuk mendapatkan simulasi take over KPR karena cicilan saat ini terasa berat. Data simulasi diminta untuk dikirimkan melalui WhatsApp pada sore hari setelah jam empat."
+  },
+  "score": {
+    "tier": "HOT",
+    "reasons": [
+      "estimated net saving Rp153,765,163",
+      "rate already floating"
+    ],
+    "savings": {
+      "current_monthly": 5040233,
+      "new_monthly": 4045202,
+      "monthly_saving": 995031,
+      "gross_saving_total": 167165163,
+      "switching_costs": 13400000,
+      "net_saving_total": 153765163,
+      "breakeven_months": 14
+    }
+  }
+}
