@@ -1,6 +1,8 @@
 # Setting up the voice agent in Retell (about 15 minutes)
 
 1. Sign up at retellai.com. New accounts get free credits, which is enough for several test calls.
+   Shortcut for steps 2 to 6: put `RETELL_API_KEY` in `.env` and run `python scripts/retell_setup.py --list-voices`,
+   then `python scripts/retell_setup.py --voice-id <voice_id>`. It creates the LLM and agent from the repo prompt.
 2. Create an agent with the single-prompt "Retell LLM" response engine.
 3. Paste `agent/system_prompt_id.md` into the prompt box.
    Set the begin message ("AI speaks first") to the exact opening line from step 1 of the prompt,

@@ -49,14 +49,21 @@ should be confirmed with the legal team and partner banks. This prototype applie
 ```bash
 pip install -r requirements.txt
 cp .env.example .env          # add LLM_API_KEY (OpenAI or Gemini OpenAI-compatible)
-python -m pytest -q           # 16 tests: compliance, scheduler, scoring, extraction, webhook
+python -m pytest -q           # 18 tests: compliance, scheduler, scoring, extraction, webhook, Retell setup
 python scripts/make_sample_contacts.py
 python scripts/run_daily.py --now 2026-12-07T03:00:00Z   # dry run on a Monday 10:00 WIB
 python scripts/simulate.py    # agent vs 6 simulated customers, then extract + score + report
 ```
 
-Voice demo: follow `docs/retell_setup.md`, make web calls from the Retell dashboard,
-then `python scripts/fetch_calls.py`.
+Voice demo: create the Retell agent from the repo files (needs `RETELL_API_KEY` in `.env`; never places a call):
+
+```bash
+python scripts/retell_setup.py --list-voices
+python scripts/retell_setup.py --voice-id <voice_id>   # saves RETELL_LLM_ID and RETELL_AGENT_ID to .env
+```
+
+Then make web calls from the Retell dashboard test panel and run `python scripts/fetch_calls.py`
+(results go to `outputs/retell_calls/`). Manual dashboard steps: `docs/retell_setup.md`.
 
 ## Repository map
 
@@ -67,7 +74,7 @@ agent/personas.yaml           6 simulated customers incl. opt-out, scam worry, w
 config/settings.yaml          Cap, attempts, calling window, Retell paths, savings assumptions
 src/kpr_caller/               compliance, scheduler, retell_client, webhook, extractor, scoring,
                               simulator, pipeline, storage, report
-scripts/                      run_daily, simulate, fetch_calls, report, make_sample_contacts
+scripts/                      run_daily, simulate, fetch_calls, retell_setup, report, make_sample_contacts
 tests/                        unit tests + webhook test
 docs/                         architecture and Retell setup
 outputs/                      simulation transcripts (v3, plus v1/ and v2/), leads.csv, report.md
@@ -79,7 +86,7 @@ outputs/                      simulation transcripts (v3, plus v1/ and v2/), lea
 - **Earlier runs, kept for comparison:** v1 (before any fixes) 2 HOT, 0 WARM, 1 COLD, 2 NOT_ELIGIBLE, 1 DO_NOT_CALL in `outputs/simulations/v1/`; v2 (extraction and prompt fixes) 1 HOT, 1 WARM, 1 COLD, 2 NOT_ELIGIBLE, 1 DO_NOT_CALL in `outputs/simulations/v2/`.
 - **Savings figures are illustrative:** they use a placeholder new rate (7.5%) and nominal, undiscounted totals. They are for specialist triage only, never said to customers.
 - **Dry-run planner on 130 sample contacts:** Monday 10:00 WIB (`2026-12-07T03:00:00Z`): 100 selected, 10 skipped (`no_consent`), 2 skipped (`do_not_call`), 18 skipped (`over_daily_cap`). Sunday 10:00 WIB (`2026-12-06T03:00:00Z`): 0 selected (118 `outside_days`, 2 `do_not_call`, 10 `no_consent`).
-- **Tests (`pytest -q`):** 16 passed.
+- **Tests (`pytest -q`):** 18 passed.
 - **Voice demo:** the Retell agent setup is documented in `docs/retell_setup.md`. Web-call recordings are not included in this submission.
 
 ## What went wrong and what I changed
