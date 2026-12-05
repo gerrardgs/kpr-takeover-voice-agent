@@ -31,7 +31,7 @@ See `docs/architecture.md` for the system and dialogue diagrams.
 | Calling real people by accident | `dry_run: true` by default; live mode also needs `ALLOW_LIVE_CALLS=yes`; sample contacts (`SAMPLE...`) are never dialed live |
 | Calling without consent | Contacts without recorded consent are skipped (`no_consent`) |
 | Calling at the wrong time | Monday to Saturday, 08:00 to 18:00 in the contact's local time, never on Indonesian national holidays (python `holidays`) or configured extra dates; re-checked right before each dial |
-| Harassment / repeated calls | Max 3 attempts, at least 24 hours apart, 100 calls per day cap |
+| Harassment / repeated calls | Max 3 attempts, at least 24 hours apart, 100 calls per day cap; a customer who declines is not called again |
 | Customer says "stop" | Agent stops immediately; extractor flags `opt_out`; number is added to `data/dnc.csv`; Retell `honor_internal_dnc` is also set |
 | Sensitive data | Agent never asks for NIK, account numbers, OTP or PIN, and stops the customer if they start sharing; phone numbers are masked in logs |
 | False promises | Agent never quotes new rates, savings or approval; the savings estimate is for specialists only |
@@ -70,7 +70,7 @@ src/kpr_caller/               compliance, scheduler, retell_client, webhook, ext
 scripts/                      run_daily, simulate, fetch_calls, report, make_sample_contacts
 tests/                        unit tests + webhook test
 docs/                         architecture and Retell setup
-outputs/                      simulation transcripts, Retell call results, leads.csv, report.md
+outputs/                      simulation transcripts (v3, plus v1/ and v2/), leads.csv, report.md
 ```
 
 ## Results
