@@ -1,0 +1,42 @@
+# Safety first: the prototype never dials real numbers unless dry_run is false
+# AND the environment variable ALLOW_LIVE_CALLS=yes is set.
+dry_run: true
+
+company_name: "Rumah123"
+
+campaign:
+  daily_call_cap: 100          # requirement from the brief: 100 users per day
+  max_attempts_per_contact: 3
+  min_hours_between_attempts: 24
+  stop_after_outcomes: ["opt_out", "completed", "not_eligible", "wrong_person"]
+
+# Calling window follows the telemarketing rule for financial products in Indonesia
+# (consent first; Monday to Saturday, 08:00 to 18:00 local time, not on national holidays).
+calling_window:
+  weekdays: [0, 1, 2, 3, 4, 5]   # Monday=0 ... Saturday=5
+  start_hour: 8
+  end_hour: 18                   # last call must START before this hour
+  skip_national_holidays: true
+  extra_blocked_dates: []        # add collective leave days (cuti bersama) here, format YYYY-MM-DD
+
+timezones:
+  WIB: "Asia/Jakarta"
+  WITA: "Asia/Makassar"
+  WIT: "Asia/Jayapura"
+
+retell:
+  api_base: "https://api.retellai.com"
+  create_phone_call_path: "/v2/create-phone-call"
+  get_call_path: "/v2/get-call/{call_id}"
+  list_calls_path: "/v3/list-calls"
+
+# Assumptions for the savings estimate. These are placeholders for the prototype,
+# not market quotes. A KPR specialist replaces them with real bank offers.
+takeover_assumptions:
+  candidate_new_rate_pct: 7.5
+  early_repayment_penalty_pct: 1.0   # of outstanding principal, charged by the old bank
+  provision_fee_pct: 1.0             # of new loan, charged by the new bank
+  fixed_costs_idr: 5000000           # appraisal, notary, admin, insurance (rough)
+
+scoring:
+  hot_min_net_savings_idr: 10000000

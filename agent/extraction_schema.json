@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KprTakeoverCallResult",
+  "description": "Structured data extracted from one call transcript. Use null when the customer did not say it. Never guess numbers.",
+  "type": "object",
+  "properties": {
+    "reached_right_person": {"type": ["boolean", "null"], "description": "The person who answered is the intended customer."},
+    "consent_to_continue": {"type": ["boolean", "null"], "description": "Customer agreed to continue the conversation after the opening."},
+    "has_active_kpr": {"type": ["boolean", "null"]},
+    "bank_name": {"type": ["string", "null"]},
+    "kpr_age_years": {"type": ["number", "null"], "description": "How long the mortgage has been running, in years."},
+    "remaining_tenor_years": {"type": ["number", "null"]},
+    "outstanding_principal_idr": {"type": ["number", "null"], "description": "Approximate remaining principal in rupiah. If a range is given, use the midpoint."},
+    "current_rate_pct": {"type": ["number", "null"], "description": "Current annual interest rate in percent."},
+    "rate_type": {"type": "string", "enum": ["fixed", "floating", "unknown"]},
+    "monthly_installment_idr": {"type": ["number", "null"]},
+    "interest_level": {"type": "string", "enum": ["interested", "maybe", "not_interested", "unknown"]},
+    "main_objection": {"type": ["string", "null"], "description": "Main reason if not interested, in a few words."},
+    "preferred_channel": {"type": "string", "enum": ["whatsapp", "phone", "none", "unknown"]},
+    "preferred_callback_time": {"type": ["string", "null"]},
+    "opt_out": {"type": "boolean", "description": "Customer asked not to be contacted again."},
+    "wants_human": {"type": "boolean"},
+    "suspected_scam_concern": {"type": "boolean"},
+    "sensitive_data_mentioned": {"type": "boolean", "description": "Customer started to share NIK, account number, OTP or similar."},
+    "summary_id": {"type": "string", "description": "Two-sentence summary in Bahasa Indonesia."}
+  },
+  "required": ["rate_type", "interest_level", "preferred_channel", "opt_out", "wants_human", "suspected_scam_concern", "sensitive_data_mentioned", "summary_id"],
+  "additionalProperties": false
+}

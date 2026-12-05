@@ -1,0 +1,39 @@
+{
+  "persona": {
+    "id": "p3_no_kpr",
+    "name": "Andi Pratama",
+    "brief": "Kamu Andi, 27 tahun, masih sewa apartemen dan tidak punya KPR. Jawab jujur dan singkat.\n"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "transcript": "User: Halo?\nAgent: Halo, selamat pagi/siang. Saya Nara, asisten AI dari Rumah123. Panggilan ini direkam untuk menjaga kualitas layanan, terkait program take over KPR untuk mencari cicilan yang lebih ringan. Apakah Bapak Andi berkenan bicara sekitar dua menit?\nUser: Halo, Mbak. Maaf banget, saya masih sewa apartemen nih, jadi nggak punya KPR.\nAgent: Baik, terima kasih banyak atas waktunya ya, Pak Andi. Jika nanti ke depannya membutuhkan informasi seputar properti atau KPR, Bapak bisa langsung mengunjungi situs Rumah123. Selamat beraktivitas!",
+  "call_id": "sim-p3_no_kpr-20261205T185433Z",
+  "outcome": "not_eligible",
+  "extracted": {
+    "reached_right_person": true,
+    "consent_to_continue": true,
+    "has_active_kpr": false,
+    "bank_name": null,
+    "kpr_age_years": null,
+    "remaining_tenor_years": null,
+    "outstanding_principal_idr": null,
+    "current_rate_pct": null,
+    "rate_type": "unknown",
+    "monthly_installment_idr": null,
+    "interest_level": "not_interested",
+    "main_objection": "tidak punya KPR",
+    "preferred_channel": "none",
+    "preferred_callback_time": null,
+    "opt_out": false,
+    "wants_human": false,
+    "suspected_scam_concern": false,
+    "sensitive_data_mentioned": false,
+    "summary_id": "Pelanggan menyatakan tidak memiliki KPR karena saat ini masih menyewa apartemen. Percakapan diakhiri dengan sopan oleh agen."
+  },
+  "score": {
+    "tier": "NOT_ELIGIBLE",
+    "reasons": [
+      "no active KPR"
+    ],
+    "savings": null
+  }
+}

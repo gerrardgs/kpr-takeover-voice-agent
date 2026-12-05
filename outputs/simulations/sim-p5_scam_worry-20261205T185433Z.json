@@ -1,0 +1,49 @@
+{
+  "persona": {
+    "id": "p5_scam_worry",
+    "name": "Hendra Wijaya",
+    "brief": "Kamu Hendra, 45 tahun, punya KPR 9 tahun di bank BUMN, floating sekitar 10 persen, sisa 6 tahun, sisa pokok sekitar 250 juta. Kamu curiga ini penipuan dan bertanya apakah perlu kirim KTP atau kode OTP. Setelah agen menjelaskan tidak perlu data rahasia, kamu bilang \"mungkin\" tertarik dan minta yang menghubungi nanti manusia saja, lewat telepon hari Sabtu pagi.\n"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "transcript": "User: Halo?\nAgent: Halo, selamat pagi dengan Bapak Hendra Wijaya? Saya Nara, asisten AI dari Rumah123. Panggilan ini direkam untuk menjaga kualitas layanan, terkait minat Bapak pada program take over KPR untuk mencari cicilan yang lebih ringan. Apakah Bapak berkenan bicara sekitar dua menit?\nUser: Halo, iya benar dengan saya. Sebentar, ini beneran dari bank atau penipuan ya? Perlu kirim-kirim KTP atau kode OTP nggak?\nAgent: Saya mengerti kekhawatiran Bapak. Saya Nara, asisten AI dari Rumah123, dan saya pastikan kami tidak akan pernah meminta nomor KTP, PIN, OTP, atau data rahasia apa pun dari Bapak. Apakah saat ini Bapak memiliki KPR yang masih berjalan?\nUser: Oh, gitu ya. Iya, saya punya KPR di bank BUMN, udah jalan 9 tahun, bunga *floating* sekitar 10 persen, sisa 6 tahun lagi dengan pokok sekitar 250 juta.\nAgent: Terima kasih informasinya, Pak Hendra. Boleh tahu kira-kira cicilan per bulan saat ini berapa, Pak?\nUser: Waduh, saya kurang hafal angka pasnya, tapi ya lumayan berasa sih. Kalau emang bisa lebih ringan, ya mungkin saya tertarik. Tapi nanti yang hubungi saya manusia aja ya, lewat telepon hari Sabtu pagi.\nAgent: Baik, Pak Hendra. Nanti KPR specialist kami akan menghubungi Bapak lewat telepon pada hari Sabtu pagi untuk membantu menghitung simulasinya. Terima kasih banyak atas waktu dan informasinya, selamat beraktivitas!",
+  "call_id": "sim-p5_scam_worry-20261205T185433Z",
+  "outcome": "completed",
+  "extracted": {
+    "reached_right_person": true,
+    "consent_to_continue": true,
+    "has_active_kpr": true,
+    "bank_name": "bank BUMN",
+    "kpr_age_years": 9,
+    "remaining_tenor_years": 6,
+    "outstanding_principal_idr": 250000000,
+    "current_rate_pct": 10,
+    "rate_type": "floating",
+    "monthly_installment_idr": null,
+    "interest_level": "interested",
+    "main_objection": null,
+    "preferred_channel": "phone",
+    "preferred_callback_time": "hari Sabtu pagi",
+    "opt_out": false,
+    "wants_human": true,
+    "suspected_scam_concern": true,
+    "sensitive_data_mentioned": false,
+    "summary_id": "Pelanggan mengonfirmasi memiliki KPR aktif yang sudah berjalan selama 9 tahun dengan sisa tenor 6 tahun dan pokok sekitar 250 juta. Pelanggan tertarik dengan program take over dan meminta untuk dihubungi oleh manusia melalui telepon pada hari Sabtu pagi."
+  },
+  "score": {
+    "tier": "HOT",
+    "reasons": [
+      "estimated net saving Rp12,243,059",
+      "rate already floating",
+      "asked for a human specialist"
+    ],
+    "savings": {
+      "current_monthly": 4631459,
+      "new_monthly": 4322528,
+      "monthly_saving": 308931,
+      "gross_saving_total": 22243059,
+      "switching_costs": 10000000,
+      "net_saving_total": 12243059,
+      "breakeven_months": 32
+    }
+  }
+}
