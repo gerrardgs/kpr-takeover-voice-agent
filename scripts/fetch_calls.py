@@ -36,10 +36,12 @@ def main() -> None:
                           datetime.now(timezone.utc), True, call.get("call_type", "web_call"))
         result = process_transcript(store, settings, call_id, None, transcript, "retell_fetch")
         record = {"call_id": call_id, "call_type": call.get("call_type"), "duration_ms": call.get("duration_ms"),
+                  "recording_url": call.get("recording_url"), "public_log_url": call.get("public_log_url"),
                   "retell_call_analysis": call.get("call_analysis"), "transcript": transcript, **result}
         (out_dir / f"{call_id}.json").write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{call_id}: outcome={result['outcome']} tier={result['score']['tier']}")
-    write_reports(store.all_results(), ROOT / "outputs")
+    # Web-call reports go next to the call files, so the simulation report in outputs/ stays as it is.
+    write_reports([r for r in store.all_results() if r["source"] == "retell_fetch"], out_dir)
 
 
 if __name__ == "__main__":
