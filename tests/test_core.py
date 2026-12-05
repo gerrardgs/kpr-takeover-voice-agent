@@ -136,3 +136,12 @@ def test_outcome_mapping():
 def test_dry_run_is_default(monkeypatch):
     monkeypatch.delenv("ALLOW_LIVE_CALLS", raising=False)
     assert S.dry_run is True
+
+
+def test_declined_is_final_and_callback_is_not():
+    e = normalize({"interest_level": "not_interested", "consent_to_continue": False})
+    assert outcome_from(e, score_lead(e, S)) == "declined"
+    e = normalize({"consent_to_continue": False, "preferred_callback_time": "besok jam 10"})
+    assert outcome_from(e, score_lead(e, S)) == "callback_requested"
+    g = ComplianceGuard(S)
+    assert g.check_contact(contact(8), [], ["declined"], utc("2026-12-07T03:00:00")).reason.startswith("closed")

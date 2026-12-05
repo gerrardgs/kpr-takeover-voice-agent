@@ -16,8 +16,10 @@ def outcome_from(extracted: dict, score: dict) -> str:
         return "opt_out"
     if score["tier"] == "NOT_ELIGIBLE":
         return "wrong_person" if extracted.get("reached_right_person") is False else "not_eligible"
+    if extracted.get("interest_level") == "not_interested":
+        return "declined"
     if extracted.get("consent_to_continue") is False:
-        return "callback_requested"
+        return "callback_requested" if extracted.get("preferred_callback_time") else "declined"
     return "completed"
 
 

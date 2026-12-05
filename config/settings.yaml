@@ -8,7 +8,7 @@ campaign:
   daily_call_cap: 100          # requirement from the brief: 100 users per day
   max_attempts_per_contact: 3
   min_hours_between_attempts: 24
-  stop_after_outcomes: ["opt_out", "completed", "not_eligible", "wrong_person"]
+  stop_after_outcomes: ["opt_out", "completed", "declined", "not_eligible", "wrong_person"]
 
 # Calling window follows the telemarketing rule for financial products in Indonesia
 # (consent first; Monday to Saturday, 08:00 to 18:00 local time, not on national holidays).
