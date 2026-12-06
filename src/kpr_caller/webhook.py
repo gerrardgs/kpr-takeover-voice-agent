@@ -49,7 +49,14 @@ def handle_analyzed(call: dict) -> None:
         return
     contact_id = (call.get("metadata") or {}).get("contact_id") or store.contact_for_call(call_id)
     phone = call.get("to_number")
-    result = process_transcript(store, settings, call_id, contact_id, transcript, "retell_webhook", phone=phone)
+    try:
+        result = process_transcript(store, settings, call_id, contact_id, transcript, "retell_webhook", phone=phone)
+    except Exception:  # LLM or validation failure: keep a trace and allow a retry instead of losing the call
+        log.exception("call %s: processing failed; event released for retry (or run scripts/fetch_calls.py %s)",
+                      call_id, call_id)
+        store.set_outcome(call_id, "processing_failed")
+        store.forget_event("call_analyzed", call_id)
+        return
     log.info("call %s to %s -> %s / %s", call_id, mask_phone(phone or ""), result["outcome"], result["score"]["tier"])
 
 

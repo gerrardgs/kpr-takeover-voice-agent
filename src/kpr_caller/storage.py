@@ -44,7 +44,8 @@ class Store:
         self.conn.row_factory = sqlite3.Row
         self.lock = threading.RLock()
         self.conn.executescript(SCHEMA)
-        for name in ("add_attempt", "set_outcome", "history", "contact_for_call", "first_time_event", "save_result", "all_results"):
+        for name in ("add_attempt", "set_outcome", "history", "contact_for_call", "first_time_event", "save_result", "all_results",
+                     "live_attempts_since", "forget_event"):
             setattr(self, name, self._locked(getattr(self, name)))
 
     def _locked(self, fn):
@@ -72,6 +73,11 @@ class Store:
         rows = self.conn.execute(q, (contact_id,)).fetchall()
         return [datetime.fromisoformat(r["attempted_at_utc"]) for r in rows], [r["outcome"] for r in rows if r["outcome"]]
 
+    def live_attempts_since(self, since_utc: datetime) -> int:
+        """Real (non dry-run) dial attempts at or after since_utc, across all contacts."""
+        rows = self.conn.execute("SELECT attempted_at_utc FROM attempts WHERE dry_run=0").fetchall()
+        return sum(1 for r in rows if datetime.fromisoformat(r["attempted_at_utc"]) >= since_utc)
+
     def contact_for_call(self, call_id: str) -> str | None:
         row = self.conn.execute("SELECT contact_id FROM attempts WHERE call_id=?", (call_id,)).fetchone()
         return row["contact_id"] if row else None
@@ -84,6 +90,11 @@ class Store:
             return True
         except sqlite3.IntegrityError:
             return False
+
+    def forget_event(self, event: str, call_id: str) -> None:
+        """Let a failed event be processed again on the next delivery or a manual replay."""
+        self.conn.execute("DELETE FROM webhook_events WHERE event=? AND call_id=?", (event, call_id))
+        self.conn.commit()
 
     # results ----------------------------------------------------------
     def save_result(self, call_id: str, contact_id: str | None, source: str, transcript: str, extracted: dict, score: dict, at: datetime) -> None:

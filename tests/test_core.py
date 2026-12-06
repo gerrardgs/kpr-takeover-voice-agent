@@ -84,6 +84,20 @@ def test_daily_cap_is_enforced(tmp_path):
     assert plan.skipped["over_daily_cap"] == 30
 
 
+def test_daily_cap_counts_calls_already_placed_today(tmp_path):
+    store = Store(tmp_path / "t.db")
+    g = ComplianceGuard(S)
+    contacts = [contact(i) for i in range(1, 131)]
+    morning = utc("2026-12-07T02:00:00")  # 09:00 WIB
+    for c in contacts[:60]:  # 60 real calls earlier today
+        store.add_attempt(f"call-{c.contact_id}", c.contact_id, "masked", morning, False, "registered")
+    plan = plan_daily_batch(contacts, store, g, utc("2026-12-07T06:00:00"), cap=100)  # 13:00 WIB, second run
+    assert plan.already_today == 60
+    assert len(plan.selected) == 40  # 60 + 40 = cap of 100 for the day
+    nxt = plan_daily_batch(contacts, store, g, utc("2026-12-08T03:00:00"), cap=100)  # next day, fresh cap
+    assert nxt.already_today == 0
+
+
 # ---------- scoring ----------
 def test_annuity_formula_known_value():
     # 100 juta, 12% per year, 1 year -> about 8,884,879 per month
