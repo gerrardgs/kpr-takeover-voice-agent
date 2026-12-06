@@ -12,8 +12,11 @@ import retell_setup  # noqa: E402
 def test_opening_line_is_taken_from_prompt():
     prompt = (ROOT / "agent" / "system_prompt_id.md").read_text(encoding="utf-8")
     line = retell_setup.opening_line(prompt)
-    assert line.startswith("Halo, apakah saya bicara dengan {{customer_name}}?")
-    assert "{{company_name}}" in line and "direkam" in line
+    assert line.startswith("Halo, saya Nara, asisten AI dari {{company_name}}.")
+    assert "direkam" in line and line.endswith("Apakah saya bicara dengan {{customer_name}}?")
+    # Privacy: the first thing anyone who picks up hears must not reveal the KPR topic.
+    for word in ("KPR", "kredit", "cicilan", "bank", "formulir"):
+        assert word.lower() not in line.lower()
     for word in ("pagi", "siang", "sore", "malam"):
         assert word not in line.lower()
 

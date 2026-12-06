@@ -22,10 +22,11 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Opening: greet, AI + recording disclosure, ask for 2 minutes
-    Opening --> End: busy / declines (ask callback time)
-    Opening --> End: wrong person (no KPR details disclosed)
-    Opening --> HasKPR
+    [*] --> Identity: fixed line, AI + recording disclosure, "am I speaking with ...?"
+    Identity --> End: wrong person or unclear (fixed apology, topic never mentioned)
+    Identity --> Purpose: identity confirmed
+    Purpose --> End: busy / declines (ask callback time)
+    Purpose --> HasKPR: fixed line, KPR take over purpose, ask for 2 minutes
     HasKPR --> End: no active KPR
     HasKPR --> Details: yes
     Details --> Interest: bank, age, remaining tenor, principal, rate type, installment

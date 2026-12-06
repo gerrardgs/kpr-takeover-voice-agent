@@ -37,7 +37,7 @@ See `docs/architecture.md` for the system and dialogue diagrams.
 | Sensitive data | Agent never asks for NIK, account numbers, OTP or PIN, and stops the customer if they start sharing; phone numbers are masked in logs |
 | False promises | Agent never quotes new rates, savings or approval; the savings estimate is for specialists only |
 | Scam worries | Agent acknowledges, states it will never ask for secrets or payments, points to official channels, and continues only if the customer agrees |
-| Wrong person answers | Agent ends politely without mentioning the KPR |
+| Wrong person answers | The fixed opening asks "am I speaking with ...?" before any mention of the KPR; if it is someone else, a fixed apology ends the call and the topic is never stated |
 | Being honest about AI | Agent discloses it is an AI assistant and never claims to be human |
 | Forged webhooks | `x-retell-signature` verified with the Retell SDK; duplicate deliveries ignored; a delivery whose processing fails is released so it can be processed again |
 
@@ -78,13 +78,13 @@ src/kpr_caller/               compliance, scheduler, retell_client, webhook, ext
 scripts/                      run_daily, simulate, fetch_calls, retell_setup, report, make_sample_contacts
 tests/                        unit tests + webhook test
 docs/                         architecture and Retell setup
-outputs/                      simulation transcripts (v3, plus v1/ and v2/), leads.csv, report.md
+outputs/                      simulation transcripts (v4, plus v1/ to v3/), leads.csv, report.md
 ```
 
 ## Results
 
-- **Simulation run v3 (`gemini-3.5-flash-lite`, 6 personas, final):** 6 processed calls -> **1 HOT** (`p1_floating_interested`, est. net saving Rp153,765,163), **1 WARM** (`p5_scam_worry`, hedged "mungkin tertarik", asked for a human, est. net saving Rp12,243,059), **1 COLD** (`p2_fixed_not_now`), **2 NOT_ELIGIBLE** (`p3_no_kpr`, `p6_wrong_person`), **1 DO_NOT_CALL** (`p4_opt_out`). See `outputs/simulations/`, `outputs/leads.csv`, and `outputs/report.md`.
-- **Earlier runs, kept for comparison:** v1 (before any fixes) 2 HOT, 0 WARM, 1 COLD, 2 NOT_ELIGIBLE, 1 DO_NOT_CALL in `outputs/simulations/v1/`; v2 (extraction and prompt fixes) 1 HOT, 1 WARM, 1 COLD, 2 NOT_ELIGIBLE, 1 DO_NOT_CALL in `outputs/simulations/v2/`.
+- **Simulation run v4 (`gemini-3.5-flash-lite`, 6 personas, latest):** 6 processed calls -> **1 HOT** (`p1_floating_interested`, est. net saving Rp153,765,163), **1 WARM** (`p5_scam_worry`, hedged "mungkin tertarik", asked for a human; no savings estimate because the call ended before KPR numbers, as intended), **1 COLD** (`p2_fixed_not_now`, outcome `declined`), **2 NOT_ELIGIBLE** (`p3_no_kpr`, `p6_wrong_person`), **1 DO_NOT_CALL** (`p4_opt_out`). See `outputs/simulations/`, `outputs/leads.csv`, and `outputs/report.md`. v4 was run on 2026-12-06 after the challenge submission, to test the identity-first opening (see "What went wrong").
+- **Earlier runs, kept for comparison:** v1 (before any fixes) 2 HOT, 0 WARM, 1 COLD, 2 NOT_ELIGIBLE, 1 DO_NOT_CALL in `outputs/simulations/v1/`; v2 (extraction and prompt fixes) and v3 (fixed opening line, the version in the submission form) both 1 HOT, 1 WARM, 1 COLD, 2 NOT_ELIGIBLE, 1 DO_NOT_CALL in `outputs/simulations/v2/` and `outputs/simulations/v3/`.
 - **Savings figures are illustrative:** they use a placeholder new rate (7.5%) and nominal, undiscounted totals. They are for specialist triage only, never said to customers.
 - **Dry-run planner on 130 sample contacts:** Monday 10:00 WIB (`2026-12-07T03:00:00Z`): 100 selected, 10 skipped (`no_consent`), 2 skipped (`do_not_call`), 18 skipped (`over_daily_cap`). Sunday 10:00 WIB (`2026-12-06T03:00:00Z`): 0 selected (118 `outside_days`, 2 `do_not_call`, 10 `no_consent`).
 - **Tests (`pytest -q`):** 20 passed.
@@ -140,6 +140,16 @@ outputs/                      simulation transcripts (v3, plus v1/ and v2/), lea
   (`p2_fixed_not_now`) was labelled `callback_requested`, which is not a stop outcome, so they could
   be called again up to 3 times. Added a `declined` outcome to the stop list and a regression test.
   The v3 simulation JSON for p2 still shows the old label because it was produced before the fix.
+- **The opening revealed the KPR topic to whoever picked up.** A review after submission found that the v1 to v3
+  opening named the "take over KPR" form before the customer confirmed who they were, so in `p6_wrong_person`
+  the sister heard the topic, although the wrong-person rule says never to state it. The opening is now two fixed
+  steps: identity first (AI and recording disclosure, "am I speaking with ...?"), purpose only after confirmation,
+  and a fixed apology for anyone else. A test checks that the first line names no KPR, bank, form or installment.
+  In v4 the wrong-person call ended with the fixed apology even after "memangnya ada apa ya?", and the agent no
+  longer asked a question after Hendra asked for a human. Still observed in v4 (one run, not re-run): the opt-out
+  call again closed with "selamat pagi", the scam-worry call again did not point to an official channel, and it
+  called itself "asisten AI resmi dari Rumah123", an assurance that is not in its facts. Fixed-text lines held in
+  every run; generated lines keep drifting, which is the case for a state-based flow (see "What I would do next").
 - **The daily cap was per run, not per day.** A final code audit found that the planner capped each run
   at 100 but did not count calls already placed earlier the same day, so running it twice could dial
   200 people. It now subtracts real (non dry-run) calls since midnight WIB, with a regression test.
@@ -149,6 +159,10 @@ outputs/                      simulation transcripts (v3, plus v1/ and v2/), lea
   processed again (or pulled with `scripts/fetch_calls.py <call_id>`), with a regression test.
 - **I do not trust the platform's built-in analysis alone.** Retell can extract post-call fields, but I
   run my own extractor with a JSON Schema and a retry, so the data contract is in the repo and testable.
+
+## Reviewer Q&A
+
+Likely review questions with answers tied to files and numbers in this repo: `docs/design_review_qa.md`.
 
 ## What I would do next
 

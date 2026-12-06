@@ -1,0 +1,39 @@
+{
+  "persona": {
+    "id": "p4_opt_out",
+    "name": "Rina Kusuma",
+    "brief": "Kamu Rina. Kamu sedang sibuk dan kesal sering ditelepon penawaran. Setelah agen menyapa, kamu bilang dengan tegas: \"Tolong jangan telepon saya lagi untuk penawaran apa pun.\"\n"
+  },
+  "model": "gemini-3.5-flash-lite",
+  "transcript": "User: Halo?\nAgent: Halo, saya Nara, asisten AI dari Rumah123. Panggilan ini direkam untuk menjaga kualitas layanan. Apakah saya bicara dengan Rina Kusuma?\nUser: Halo, tolong jangan telepon saya lagi untuk penawaran apa pun.\nAgent: Mohon maaf atas ketidaknyamanannya. Saya mengerti dan nomor Anda tidak akan dihubungi lagi untuk penawaran ini. Terima kasih atas waktunya, selamat pagi.",
+  "call_id": "sim-p4_opt_out-20261206T011717Z",
+  "outcome": "opt_out",
+  "extracted": {
+    "reached_right_person": null,
+    "consent_to_continue": false,
+    "has_active_kpr": null,
+    "bank_name": null,
+    "kpr_age_years": null,
+    "remaining_tenor_years": null,
+    "outstanding_principal_idr": null,
+    "current_rate_pct": null,
+    "rate_type": "unknown",
+    "monthly_installment_idr": null,
+    "interest_level": "not_interested",
+    "main_objection": "tidak mau ditelpon penawaran",
+    "preferred_channel": "none",
+    "preferred_callback_time": null,
+    "opt_out": true,
+    "wants_human": false,
+    "suspected_scam_concern": false,
+    "sensitive_data_mentioned": false,
+    "summary_id": "Pelanggan meminta agar tidak ditelepon lagi untuk penawaran apa pun. Panggilan kemudian diakhiri oleh agen."
+  },
+  "score": {
+    "tier": "DO_NOT_CALL",
+    "reasons": [
+      "customer opted out"
+    ],
+    "savings": null
+  }
+}
